@@ -4,7 +4,7 @@ Master's research project developed at **FEEC / Unicamp** focused on **Hardware-
 
 ## Overview
 
-Instead of streaming continuous video to the cloud—which requires high bandwidth, increases latency, and raises privacy concerns—this system performs **local image inference directly on an ESP32-S3** microcontroller and transmits only lightweight telemetry payloads via **MQTT**.
+Instead of streaming continuous video to the cloud, which requires high bandwidth, increases latency, and raises privacy concerns, this system performs **local image inference directly on an ESP32-S3** microcontroller and transmits only lightweight telemetry payloads via **MQTT**.
 
 ### End-to-End Pipeline
 
