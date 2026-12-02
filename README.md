@@ -9,7 +9,7 @@ Instead of streaming continuous video to the cloud, which requires high bandwidt
 ### End-to-End Pipeline
 
 1. **Search:** Automatically find compact Convolutional Neural Network (CNN) architectures using **NanoNAS** (optimizing channel count $k$ and block depth $c$).
-2. **Train & Evaluate:** Train and validate candidate models on the **PKLot** dataset ($50 \times 50\text{ px}$ patches).
+2. **Train & Evaluate:** Train and validate candidate models on the **PKLotPatches** dataset ($50 \times 50\text{ px}$ patches).
 3. **Quantize:** Convert and quantize the best architecture to **8-bit integers (INT8)** using **TensorFlow Lite**.
 4. **Deploy:** Run real-time local inference on the **ESP32-S3** using **ESP-IDF** and **TFLite Micro**.
 5. **Monitor:** Send 54-byte JSON status packets via **MQTT** every 2 seconds to a backend stack (**Telegraf + InfluxDB + Grafana**).
