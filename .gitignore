@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 nanonas_project/NanoNAS/results_pklot/search_history/
+nanonas_project/nanonas_env/
 
 
 # --- ESP32 / ESP-IDF (Smart Parking) ---

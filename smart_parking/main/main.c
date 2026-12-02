@@ -265,14 +265,23 @@ void app_main(void)
         int predicted_class = -1;
         float confidence = 0.0f;
 
-        size_t free_heap_antes = esp_get_free_heap_size();  // Captura o tamanho do heap livre antes da inferência
-        esp_err_t res = app_model_predict(fb, &predicted_class, &confidence); // Executa a inferência no modelo de ML
-        size_t free_heap_depois = esp_get_free_heap_size(); // Captura o tamanho do heap livre depois da inferência
+        // Captura o estado das memórias SRAM interna e PSRAM antes da inferência
+        size_t sram_livre_antes = heap_caps_get_free_size(MALLOC_CAP_INTERNAL);
+        size_t psram_livre_antes = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
 
-        // Calcula e exibe a diferença de uso de memória heap antes e depois da inferência
-        ESP_LOGI("MEM_TEST", "Heap livre: %u bytes (Diferenca/Uso: %u bytes)",  
-                 free_heap_depois, 
-                 (free_heap_antes > free_heap_depois) ? (free_heap_antes - free_heap_depois) : 0); 
+        esp_err_t res = app_model_predict(fb, &predicted_class, &confidence); // Executa a inferência no modelo de ML
+
+        // Captura o estado das memórias SRAM interna e PSRAM depois da inferência
+        size_t sram_livre_depois = heap_caps_get_free_size(MALLOC_CAP_INTERNAL);
+        size_t psram_livre_depois = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+
+        // Calcula a variação (uso dinâmico) de SRAM e PSRAM durante a execução
+        size_t sram_uso = (sram_livre_antes > sram_livre_depois) ? (sram_livre_antes - sram_livre_depois) : 0;
+        size_t psram_uso = (psram_livre_antes > psram_livre_depois) ? (psram_livre_antes - psram_livre_depois) : 0;
+
+        // Exibe detalhadamente as métricas separadas no Serial Monitor
+        ESP_LOGI("MEM_TEST", "SRAM Livre: %u B (Uso: %u B) | PSRAM Livre: %u B (Uso: %u B)",  
+                 sram_livre_depois, sram_uso, psram_livre_depois, psram_uso); 
 
         if (res == ESP_OK) 
         {

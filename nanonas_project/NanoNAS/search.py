@@ -1,19 +1,19 @@
 from NanoNAS import NanoNAS
 
-input_shape = (50, 50, 1)  # Busca da arquitetura configurada para grayscale (1 canal) no tensor de entrada
+input_shape = (50, 50, 3)  # Configurado para RGB (3 canais) para o ESP32-S3
 
-# Caminhos atualizados para o seu novo dataset PKLot
-path_to_training_set = '/home/alex_ventura/Mestrado/projetos_ia/pklot_dataset/archive/Patches/train'
-path_to_test_set = '/home/alex_ventura/Mestrado/projetos_ia/pklot_dataset/archive/Patches/test'
+# Caminhos atualizados para o dataset PKLot
+path_to_training_set = '/home/alex_ventura/Mestrado/Diciplinas Mestrado/Introdução ao Edge Computing/Projeto Smart Parking/Datasets/DatasetPKLot/Patches/train'
+path_to_test_set = '/home/alex_ventura/Mestrado/Diciplinas Mestrado/Introdução ao Edge Computing/Projeto Smart Parking/Datasets/DatasetPKLot/Patches/test'
 val_split = 0.2  # 20% para validação durante a busca
 
 # Se o dataset for muito grande para caber inteiro na RAM, mude para False
 cache = True
 
-# Target: ESP32-S3 (Ajuste conservador seguro para TinyML: ex: 320 KB RAM, 1.5 MB Flash)
-ram_upper_bound = 327680     # 320 kiB (O ESP32-S3 possui alta RAM disponível)
+# Target: ESP32-S3 (Ajustes de restrição para TinyML)
+ram_upper_bound = 327680     # 320 kiB
 flash_upper_bound = 1572864  # 1.5 MiB para o modelo quantizado
-MACC_upper_bound = 15000000  # Limite ajustado para o poder de processamento do ESP32-S3
+MACC_upper_bound = 15000000  # Limite de MACCs
 
 # Inicialização do NanoNAS
 nanoNAS = NanoNAS(
@@ -24,7 +24,7 @@ nanoNAS = NanoNAS(
     val_split=val_split,
     cache=cache,
     input_shape=input_shape,
-    save_path='./results_pklot'
+    save_path='./results_pklot_rgb'
 )
 
 # 1. Busca pela arquitetura ideal
